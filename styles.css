@@ -29,12 +29,12 @@ body {
 }
 
 body::before {
-  background-image: radial-gradient(circle, rgba(240, 124, 39, 0.38) 1.5px, transparent 2.5px);
-  background-size: 46px 46px;
+  background-image: radial-gradient(circle, rgba(240, 124, 39, 0.24) 1.4px, transparent 2.4px);
+  background-size: 92px 92px;
   content: "";
-  filter: blur(1px);
+  filter: blur(1.2px);
   inset: 0;
-  opacity: 0.3;
+  opacity: 0.18;
   pointer-events: none;
   position: fixed;
   z-index: -1;
