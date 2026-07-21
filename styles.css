@@ -6,7 +6,6 @@
   --text: #f5f1eb;
   --muted: #b7b0a8;
   --accent: #f07c27;
-  --patent-accent: #f2cf55;
   --pink: #ff5ca8;
   --border: #38312c;
   --grid: #2b2521;
@@ -30,12 +29,12 @@ body {
 }
 
 body::before {
-  background-image: radial-gradient(circle, rgba(240, 124, 39, 0.68) 1.6px, transparent 2.7px);
-  background-size: 30px 30px;
+  background-image: radial-gradient(circle, rgba(240, 124, 39, 0.38) 1.5px, transparent 2.5px);
+  background-size: 46px 46px;
   content: "";
-  filter: blur(0.7px);
+  filter: blur(1px);
   inset: 0;
-  opacity: 0.52;
+  opacity: 0.3;
   pointer-events: none;
   position: fixed;
   z-index: -1;
@@ -238,7 +237,7 @@ h3 {
 }
 
 .patents-label {
-  color: var(--patent-accent);
+  color: var(--accent);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -260,7 +259,7 @@ h3 {
 }
 
 .patent-list a {
-  color: var(--patent-accent);
+  color: var(--accent);
   font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
