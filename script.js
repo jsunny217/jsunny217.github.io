@@ -9,9 +9,19 @@ const livesElement = document.querySelector("#lives");
 const startButton = document.querySelector("#start-game");
 const pauseButton = document.querySelector("#pause-game");
 const restartButton = document.querySelector("#restart-game");
+const showEmailButton = document.querySelector("#show-email");
+const emailReveal = document.querySelector("#email-reveal");
 
 if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
+}
+
+if (showEmailButton && emailReveal) {
+  showEmailButton.addEventListener("click", () => {
+    emailReveal.hidden = false;
+    showEmailButton.hidden = true;
+    showEmailButton.setAttribute("aria-expanded", "true");
+  });
 }
 
 if (canvas) {
@@ -283,6 +293,15 @@ if (canvas) {
     );
   }
 
+  function drawFood(cell) {
+    context.save();
+    context.font = `${Math.floor(cellHeight * 0.82)}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    context.fillText("🍎", cell.x * cellWidth + cellWidth / 2, cell.y * cellHeight + cellHeight / 2 + 1);
+    context.restore();
+  }
+
   function draw() {
     context.fillStyle = "#0c0c0c";
     context.fillRect(0, 0, canvas.width, canvas.height);
@@ -300,7 +319,7 @@ if (canvas) {
       context.lineTo(canvas.width, y * cellHeight);
       context.stroke();
     }
-    if (state.food) drawCell(state.food, "#f07c27", 4);
+    if (state.food) drawFood(state.food);
     state.snake.forEach((segment, index) => drawCell(segment, index === 0 ? "#f5f1eb" : "#79d5c8", 2));
     if (state.enemy) drawCell(state.enemy, "#ff5ca8", 3);
     if (state.explosion) {
