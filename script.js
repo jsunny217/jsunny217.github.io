@@ -31,6 +31,8 @@ if (canvas) {
   const cellWidth = canvas.width / columns;
   const cellHeight = canvas.height / rows;
   const tickDelay = 160;
+  const fruits = ["🍎", "🍇", "🍋", "🥑", "🍉", "🍊", "🍌"];
+  const enemyEmoji = "🐸";
   const directions = {
     up: { x: 0, y: -1 },
     down: { x: 0, y: 1 },
@@ -56,6 +58,7 @@ if (canvas) {
     direction: directions.right,
     nextDirection: directions.right,
     food: null,
+    foodFruit: fruits[0],
     enemy: null,
     explosion: null,
     score: 0,
@@ -66,6 +69,7 @@ if (canvas) {
     timer: null,
     enemyRespawnTimer: null,
     tickCount: 0,
+    fruitIndex: 0,
     collisionCooldown: 0
   };
 
@@ -124,6 +128,7 @@ if (canvas) {
     clearEnemyRespawn();
     resetSnake();
     state.food = null;
+    state.foodFruit = fruits[0];
     state.enemy = null;
     state.explosion = null;
     state.score = 0;
@@ -136,6 +141,8 @@ if (canvas) {
 
   function placeFood() {
     state.food = randomEmptyCell();
+    state.foodFruit = fruits[state.fruitIndex];
+    state.fruitIndex = (state.fruitIndex + 1) % fruits.length;
   }
 
   function spawnEnemy() {
@@ -298,7 +305,18 @@ if (canvas) {
     context.font = `${Math.floor(cellHeight * 0.82)}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
     context.textAlign = "center";
     context.textBaseline = "middle";
-    context.fillText("🍎", cell.x * cellWidth + cellWidth / 2, cell.y * cellHeight + cellHeight / 2 + 1);
+    context.fillText(state.foodFruit, cell.x * cellWidth + cellWidth / 2, cell.y * cellHeight + cellHeight / 2 + 1);
+    context.restore();
+  }
+
+  function drawEnemy(cell) {
+    context.save();
+    context.font = `${Math.floor(cellHeight * 0.82)}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    context.shadowColor = "#ff5ca8";
+    context.shadowBlur = 7;
+    context.fillText(enemyEmoji, cell.x * cellWidth + cellWidth / 2, cell.y * cellHeight + cellHeight / 2 + 1);
     context.restore();
   }
 
@@ -321,7 +339,7 @@ if (canvas) {
     }
     if (state.food) drawFood(state.food);
     state.snake.forEach((segment, index) => drawCell(segment, index === 0 ? "#f5f1eb" : "#79d5c8", 2));
-    if (state.enemy) drawCell(state.enemy, "#ff5ca8", 3);
+    if (state.enemy) drawEnemy(state.enemy);
     if (state.explosion) {
       context.fillStyle = "#ff9956";
       context.beginPath();
