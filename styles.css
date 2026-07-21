@@ -29,12 +29,12 @@ body {
 }
 
 body::before {
-  background-image: radial-gradient(circle, rgba(240, 124, 39, 0.28) 1px, transparent 2px);
-  background-size: 32px 32px;
+  background-image: radial-gradient(circle, rgba(240, 124, 39, 0.42) 1.5px, transparent 2.5px);
+  background-size: 30px 30px;
   content: "";
-  filter: blur(1.5px);
+  filter: blur(1px);
   inset: 0;
-  opacity: 0.22;
+  opacity: 0.3;
   pointer-events: none;
   position: fixed;
   z-index: -1;
@@ -109,6 +109,40 @@ button {
   min-height: 62vh;
   padding-bottom: 6rem;
   padding-top: 10rem;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero::before,
+.hero::after {
+  border: 1px solid rgba(240, 124, 39, 0.2);
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  transform: rotate(30deg);
+  z-index: -1;
+}
+
+.hero::before {
+  height: 250px;
+  right: 11%;
+  top: 18%;
+  width: 250px;
+  box-shadow: 0 0 0 22px rgba(240, 124, 39, 0.06), 0 0 0 44px rgba(240, 124, 39, 0.035);
+}
+
+.hero::after {
+  height: 150px;
+  right: 4%;
+  top: 34%;
+  transform: rotate(-18deg);
+  width: 150px;
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
 }
 
 .eyebrow,
@@ -367,6 +401,20 @@ h3 {
   .hero {
     min-height: 55vh;
     padding-top: 6rem;
+  }
+
+  .hero::before {
+    height: 180px;
+    right: -8%;
+    top: 28%;
+    width: 180px;
+  }
+
+  .hero::after {
+    height: 110px;
+    right: -2%;
+    top: 42%;
+    width: 110px;
   }
 
   h1 {
