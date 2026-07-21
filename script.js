@@ -33,6 +33,7 @@ if (canvas) {
   const tickDelay = 160;
   const fruits = ["🍎", "🍇", "🍋", "🥑", "🍉", "🍊", "🍌"];
   const enemyEmoji = "🐸";
+  const explosionEmoji = "💥";
   const directions = {
     up: { x: 0, y: -1 },
     down: { x: 0, y: 1 },
@@ -339,18 +340,33 @@ if (canvas) {
     }
     if (state.food) drawFood(state.food);
     state.snake.forEach((segment, index) => drawCell(segment, index === 0 ? "#f5f1eb" : "#79d5c8", 2));
-    if (state.enemy) drawEnemy(state.enemy);
-    if (state.explosion) {
-      context.fillStyle = "#ff9956";
+    if (state.snake[0]) {
+      const head = state.snake[0];
+      context.fillStyle = "#101010";
       context.beginPath();
       context.arc(
-        state.explosion.x * cellWidth + cellWidth / 2,
-        state.explosion.y * cellHeight + cellHeight / 2,
-        cellWidth / 2,
+        head.x * cellWidth + cellWidth - 6,
+        head.y * cellHeight + 6,
+        2.5,
         0,
         Math.PI * 2
       );
       context.fill();
+    }
+    if (state.enemy) drawEnemy(state.enemy);
+    if (state.explosion) {
+      context.save();
+      context.font = `${Math.floor(cellHeight * 0.92)}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
+      context.shadowColor = "#ff9956";
+      context.shadowBlur = 10;
+      context.textAlign = "center";
+      context.textBaseline = "middle";
+      context.fillText(
+        explosionEmoji,
+        state.explosion.x * cellWidth + cellWidth / 2,
+        state.explosion.y * cellHeight + cellHeight / 2 + 1
+      );
+      context.restore();
     }
   }
 

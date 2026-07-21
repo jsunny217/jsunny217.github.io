@@ -6,6 +6,7 @@
   --text: #f5f1eb;
   --muted: #b7b0a8;
   --accent: #f07c27;
+  --patent-accent: #f2cf55;
   --pink: #ff5ca8;
   --border: #38312c;
   --grid: #2b2521;
@@ -29,12 +30,12 @@ body {
 }
 
 body::before {
-  background-image: radial-gradient(circle, rgba(240, 124, 39, 0.42) 1.5px, transparent 2.5px);
+  background-image: radial-gradient(circle, rgba(240, 124, 39, 0.68) 1.6px, transparent 2.7px);
   background-size: 30px 30px;
   content: "";
-  filter: blur(1px);
+  filter: blur(0.7px);
   inset: 0;
-  opacity: 0.3;
+  opacity: 0.52;
   pointer-events: none;
   position: fixed;
   z-index: -1;
@@ -116,7 +117,7 @@ button {
 
 .hero::before,
 .hero::after {
-  border: 1px solid rgba(240, 124, 39, 0.2);
+  border: 1px solid rgba(240, 124, 39, 0.36);
   content: "";
   pointer-events: none;
   position: absolute;
@@ -129,7 +130,7 @@ button {
   right: 11%;
   top: 18%;
   width: 250px;
-  box-shadow: 0 0 0 22px rgba(240, 124, 39, 0.06), 0 0 0 44px rgba(240, 124, 39, 0.035);
+  box-shadow: 0 0 0 22px rgba(240, 124, 39, 0.12), 0 0 0 44px rgba(240, 124, 39, 0.07);
 }
 
 .hero::after {
@@ -228,6 +229,56 @@ h3 {
   background: var(--surface);
   border-left: 2px solid var(--accent);
   padding: 1.5rem;
+}
+
+.patents-block {
+  border-top: 1px solid var(--border);
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+}
+
+.patents-label {
+  color: var(--patent-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 1rem;
+  text-transform: uppercase;
+}
+
+.patent-list {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.patent-list li {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.patent-list a {
+  color: var(--patent-accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.patent-list a:hover,
+.patent-list a:focus-visible {
+  text-decoration: underline;
+}
+
+.patent-list strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.patent-list span {
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .game-section {
